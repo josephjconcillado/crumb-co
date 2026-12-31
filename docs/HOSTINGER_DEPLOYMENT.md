@@ -122,6 +122,8 @@ Your `.env`, uploads and logs are kept. Tests do not run on the server, so run `
 /bin/bash /home/u123456789/domains/shop.example.com/auto-deploy.sh
 ```
 
+**If you rename the website in hPanel:** its folder moves too. Change the folder in both cron jobs to the new name. The updater then rebuilds the settings and `APP_URL` by itself within a minute. Until then every page shows error 500.
+
 Anyone who can push to `main` can change the live site and run code on the server. Turn on two-factor login on GitHub, and give push access only to people you trust.
 
 The built-in GitHub deployment in hPanel is not used. It copies the whole repository into `public_html`, which would publish the source code and overwrite `index.php`.

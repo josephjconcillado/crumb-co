@@ -13,6 +13,14 @@ LOG="$ROOT/deploy.log"; NEXT="$ROOT/app-next"; PREV="$ROOT/app-previous"
 umask 022
 exec 9>"$ROOT/.deploy.lock"; flock -n 9 || exit 0
 
+# Renaming the website in hPanel moves this folder. The cached settings then point at the old one and every page fails.
+if [ -f "$ROOT/app/.env" ] && [ -f "$ROOT/app/artisan" ] && ! grep -qF "$(cd "$ROOT/app" && pwd -P)/" "$ROOT/app/bootstrap/cache/config.php" 2>/dev/null; then
+  [ "$(basename "$(dirname "$ROOT")")" = domains ] && sed -i "s|^APP_URL=.*|APP_URL=https://$(basename "$ROOT")|" "$ROOT/app/.env"
+  rm -f "$ROOT/app/bootstrap/cache/config.php" "$ROOT"/app/bootstrap/cache/routes-*.php
+  if ( cd "$ROOT/app" && "$PHP" artisan config:cache && "$PHP" artisan route:cache && "$PHP" artisan view:clear && "$PHP" artisan view:cache ) >> "$LOG" 2>&1; then M="Settings rebuilt for"; else M="FAILED to rebuild settings for"; fi
+  echo "$(date '+%F %T') $M $(basename "$ROOT")" >> "$LOG"
+fi
+
 NEW="$(git ls-remote "$REPO" "refs/heads/$BRANCH" 2>/dev/null | cut -f1)"
 [ -n "$NEW" ] || exit 0                           # GitHub not reachable: try again next time
 [ "$NEW" = "$(git -C "$ROOT/app" rev-parse HEAD 2>/dev/null)" ] && exit 0
