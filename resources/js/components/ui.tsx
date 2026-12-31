@@ -6,8 +6,8 @@ import type { Tone } from '@/lib/types';
 export const TONE: Record<Tone, string> = { cream: 'bg-cream-deep', caramel: 'bg-caramel', strawberry: 'bg-strawberry', pistachio: 'bg-pistachio', chocolate: 'bg-chocolate' };
 
 export const Logo = ({ className = '' }: { className?: string }) => (
-  <span className={cx('inline-flex items-center gap-2.5 whitespace-nowrap font-display text-[1.25rem] sm:text-[1.45rem] leading-none', className)}>
-    <svg viewBox="0 0 64 64" className="h-8 w-8 sm:h-9 sm:w-9" aria-hidden><path fill="currentColor" d="M32 4a28 28 0 1 0 27.6 32.8A9 9 0 0 1 49 27.5 9.500 9.500 0 0 1 40 15.200 9 9 0 0 1 40.500 5.300 28 28 0 0 0 32 4Z" /><g fill="var(--chip, #C58B52)"><circle cx="22" cy="24" r="4" /><circle cx="36" cy="33" r="4.500" /><circle cx="23" cy="43" r="3.500" /><circle cx="42" cy="47" r="3" /></g></svg>
+  <span className={cx('inline-flex items-center gap-[min(.625rem,10px)] whitespace-nowrap font-display text-[min(1.25rem,5.7vw)] sm:text-[1.45rem] leading-none', className)}>
+    <svg viewBox="0 0 64 64" className="h-[32px] w-[32px] shrink-0 sm:h-9 sm:w-9" aria-hidden><path fill="currentColor" d="M32 4a28 28 0 1 0 27.6 32.8A9 9 0 0 1 49 27.5 9.500 9.500 0 0 1 40 15.200 9 9 0 0 1 40.500 5.300 28 28 0 0 0 32 4Z" /><g fill="var(--chip, #C58B52)"><circle cx="22" cy="24" r="4" /><circle cx="36" cy="33" r="4.500" /><circle cx="23" cy="43" r="3.500" /><circle cx="42" cy="47" r="3" /></g></svg>
     Crumb &amp; Co.
   </span>
 );

@@ -56,9 +56,9 @@ export function Layout() {
           <Link to="/" aria-label={`${settings.business_name} home`}>{settings.logo ? <img src={settings.logo} alt={settings.business_name} className="h-11" /> : <Logo />}</Link>
           <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">{NAV.slice(1).map(([to, l]) => <NavLink key={to} to={to} className={link}>{l}</NavLink>)}</nav>
           <div className="flex items-center">
-            <Link to={user ? acct : '/login'} className="grid h-12 w-11 place-items-center max-[350px]:w-10 sm:w-12" aria-label={user ? 'Your account' : 'Log in'}><UserIcon size={23} /></Link>
-            <button onClick={() => setDrawer(true)} className="relative grid h-12 w-11 place-items-center max-[350px]:w-10 sm:w-12" aria-label={`Cart, ${cart?.count ?? 0} items`}><ShoppingBag size={23} />{!!cart?.count && <span className="absolute right-0.5 top-1 grid h-5 min-w-5 place-items-center rounded-full bg-chocolate px-1 text-xs font-bold text-vanilla">{cart.count}</span>}</button>
-            <button className="grid h-12 w-11 place-items-center max-[350px]:w-10 sm:w-12 lg:hidden" onClick={() => setMenu(true)} aria-label="Menu"><Menu /></button>
+            <Link to={user ? acct : '/login'} className="grid h-12 w-[44px] place-items-center max-[350px]:w-[38px] sm:w-12" aria-label={user ? 'Your account' : 'Log in'}><UserIcon size={23} /></Link>
+            <button onClick={() => setDrawer(true)} className="relative grid h-12 w-[44px] place-items-center max-[350px]:w-[38px] sm:w-12" aria-label={`Cart, ${cart?.count ?? 0} items`}><ShoppingBag size={23} />{!!cart?.count && <span className="absolute right-0.5 top-1 grid h-5 min-w-5 place-items-center rounded-full bg-chocolate px-1 text-xs font-bold text-vanilla">{cart.count}</span>}</button>
+            <button className="grid h-12 w-[44px] place-items-center max-[350px]:w-[38px] sm:w-12 lg:hidden" onClick={() => setMenu(true)} aria-label="Menu"><Menu /></button>
           </div>
         </div>
       </header>

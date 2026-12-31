@@ -29,7 +29,7 @@ export default function Box() {
   return (
     <div className="wrap pb-32 pt-10 lg:pb-20"><h1 className="t-big">Build your box</h1>
       <fieldset className="mt-6 flex flex-wrap gap-2"><legend className="sr-only">Box size</legend>{data.boxes.map((b) => <button key={b.id} type="button" aria-pressed={b.size === size} onClick={() => resize(b.size)} className={cx('rounded-full border-2 px-4 py-2.5 min-[375px]:whitespace-nowrap max-sm:w-[calc(50%-4px)] max-sm:px-1', b.size === size ? 'border-chocolate bg-chocolate text-vanilla' : 'border-cookie/40 hover:border-chocolate')}><span className="font-semibold">{b.size} cookies</span> <span className="tabular-nums">{money(b.price_cents)}</span></button>)}</fieldset>
-      <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-start">
+      <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-start">
         <div className="lg:sticky lg:top-24"><BoxTray slots={slots} />
           <div className="mt-5"><div className="flex justify-between text-lg"><p aria-live="polite" className="font-semibold">{left ? `${picks.length} of ${size} spaces filled` : 'Your box is full'}</p>{picks.length > 0 && <button className="link" onClick={() => setPicks([])}>Empty the box</button>}</div>
             <div className="mt-2 flex h-3 gap-[3px]" role="progressbar" aria-valuenow={picks.length} aria-valuemax={size} aria-label="Spaces filled">{slots.map((s, i) => <span key={i} className={cx('flex-1 rounded-[2px] transition-colors', s ? 'bg-chocolate' : 'bg-cream-deep')} />)}</div></div>
