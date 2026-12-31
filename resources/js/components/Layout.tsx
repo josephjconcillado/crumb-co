@@ -51,7 +51,7 @@ export function Layout() {
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-chocolate focus:p-4 focus:text-vanilla">Skip to content</a>
       {settings.announcements.length > 0 && <div className="on-dark bg-chocolate text-[15px] text-vanilla"><div className="wrap flex justify-center gap-12 py-2 text-center">{settings.announcements.map((a, i) => <span key={i} className={i ? 'hidden lg:inline' : ''}>{a}</span>)}</div></div>}
-      <header className={cx('sticky top-0 z-40', home ? 'bg-caramel' : 'border-b border-cream-deep bg-vanilla')} style={{ '--chip': home ? '#C58B52' : '#FFF8EE' } as React.CSSProperties}>
+      <header className={cx('sticky top-0 z-40', home ? 'bg-pistachio' : 'border-b border-cream-deep bg-vanilla')} style={{ '--chip': home ? '#A6B58A' : '#FFF8EE' } as React.CSSProperties}>
         <div className="wrap flex h-[72px] items-center justify-between gap-2">
           <Link to="/" aria-label={`${settings.business_name} home`}>{settings.logo ? <img src={settings.logo} alt={settings.business_name} className="h-11" /> : <Logo />}</Link>
           <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">{NAV.slice(1).map(([to, l]) => <NavLink key={to} to={to} className={link}>{l}</NavLink>)}</nav>

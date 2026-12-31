@@ -33,10 +33,13 @@
 
 @layer components {
   .wrap { @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8; }
+  .t-mega { font-size: clamp(2.6rem, 13.6vw, 4.6rem); line-height: .96; letter-spacing: -0.028em; text-wrap: balance; }
+  @media (min-width: 640px) { .t-mega { font-size: min(8vw, 7.6rem); } }
+  .t-row { font-size: clamp(1.45rem, 3.1vw, 2.9rem); line-height: 1.02; }
   .t-hero { font-size: clamp(2.7rem, 6.4vw, 6rem); line-height: .98; letter-spacing: -0.022em; }
   .t-big { font-size: clamp(2.1rem, 4.4vw, 3.9rem); }
   .t-mid { font-size: clamp(1.5rem, 2.4vw, 2.1rem); }
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-control px-6 font-semibold transition-colors; min-height: 50px; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors; min-height: 50px; }
   .btn:disabled { @apply cursor-not-allowed opacity-50; }
   .btn-dark { @apply bg-chocolate text-vanilla; } .btn-dark:hover:not(:disabled) { @apply bg-cookie-deep; }
   .btn-light { @apply bg-vanilla text-chocolate; } .btn-light:hover:not(:disabled) { @apply bg-cream; }
@@ -49,6 +52,10 @@
   .cookie { filter: drop-shadow(0 .5em .55em rgb(53 35 28 / .34)); }
   .tray { background: #ead6b8; box-shadow: inset 0 0 0 10px #d9bf98, inset 0 6px 22px 8px rgb(53 35 28 / .22), 0 26px 40px -18px rgb(53 35 28 / .55); }
   .well { background: #dcc3a0; box-shadow: inset 0 5px 12px rgb(53 35 28 / .32); }
+  /* The counter hides the last few millimetres, so uneven cookies still look like they stand on it. */
+  .counter-cookie { width: clamp(230px, min(42svh, 76vw), 460px); aspect-ratio: 1; margin-bottom: -2.2%; }
+  .booklet { background: var(--color-cream); border-radius: 14px; box-shadow: 0 30px 50px -28px rgb(53 35 28 / .5); }
+  @media (min-width: 1024px) { .booklet { background: linear-gradient(90deg, transparent 47%, rgb(53 35 28 / .13) 50%, transparent 53%), var(--color-cream); } }
   .panel { @apply rounded-card border border-cream-deep bg-white; }
   .skeleton { @apply bg-cream-deep/70; animation: breathe 1.4s ease-in-out infinite alternate; }
   .maplibregl-map { font: inherit; }
