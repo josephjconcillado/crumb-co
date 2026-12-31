@@ -99,7 +99,7 @@ Without it, no email is sent and unpaid orders keep their stock.
 
 ## Automatic updates from GitHub
 
-Every push to `main` goes live by itself, usually within three minutes. A cron job runs `auto-deploy.sh` each minute. It costs almost nothing when there is no new commit.
+Every push to `main` goes live by itself, usually within two minutes. A cron job runs `auto-deploy.sh` each minute. It costs almost nothing when there is no new commit.
 
 What it does with a new commit:
 
