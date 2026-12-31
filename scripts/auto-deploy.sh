@@ -44,6 +44,7 @@ caches() { ( cd "$ROOT/app" && "$PHP" artisan config:cache && "$PHP" artisan rou
 caches; OK=$?
 
 URL="${CHECK_URL:-$(sed -n 's/^APP_URL=//p' app/.env | tr -d '"')}"
+sleep "${SETTLE:-8}"   # PHP keeps compiled files for a few seconds, so an instant check would test the old code
 if [ $OK -eq 0 ]; then for u in /up /api/home; do curl -fsS -m 20 -o /dev/null "$URL$u" 2>> "$LOG" || OK=1; done; fi
 if [ $OK -ne 0 ]; then
   rm -rf "$NEXT"; mv app/storage "$PREV/storage"; mv app "$NEXT"; mv "$PREV" app; cp "$ROOT/.manifest-previous" public_html/build/manifest.json; caches

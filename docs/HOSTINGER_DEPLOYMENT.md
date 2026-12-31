@@ -97,20 +97,34 @@ Without it, no email is sent and unpaid orders keep their stock.
 - [ ] A driver on a real phone can share location
 - [ ] Switch Stripe to live keys, place one small real order and refund it
 
-## Updating a site that was installed from Git
+## Automatic updates from GitHub
 
-If `app` is a Git clone, skip the zip. Over SSH, back up first, then:
+Every push to `main` goes live by itself, usually within three minutes. A cron job runs `auto-deploy.sh` each minute. It costs almost nothing when there is no new commit.
 
-```bash
-cd ~/domains/shop.example.com/app; P=/opt/alt/php83/usr/bin/php
-git pull --ff-only
-$P /usr/local/bin/composer2 install --no-dev --optimize-autoloader
-npm ci && npx vite build && rm -rf node_modules
-rm -rf ../public_html/build && cp -R public/build public/img ../public_html/
-$P artisan migrate --force && $P artisan config:cache && $P artisan route:cache && $P artisan view:cache
+What it does with a new commit:
+
+1. Downloads and builds it in `app-next`, beside the live site.
+2. Runs database migrations.
+3. Swaps it in, then asks the site for `/up` and the homepage data.
+4. If any step fails, the previous version stays or comes back. It does not try that commit again.
+
+Your `.env`, uploads and logs are kept. Tests do not run on the server, so run `php artisan test` before you push.
+
+**See what happened:** open `deploy.log`, next to `app`, in File Manager.
+**Try a failed commit again:** delete the file `.deploy-failed`.
+**Pause it:** delete the auto-deploy cron job in hPanel.
+**Undo an update:** `git revert HEAD && git push`. Migrations are not undone, so back up first if an update changes the database.
+**Private repository:** create an SSH key on the server, add it to GitHub as a read-only deploy key, and set `REPO=git@github.com:owner/name.git` at the start of the cron command.
+
+**Set it up on a new site:** put `scripts/auto-deploy.sh` next to `app` and `public_html`. `app` must be a Git clone. Add this cron job, every minute:
+
+```
+/bin/bash /home/u123456789/domains/shop.example.com/auto-deploy.sh
 ```
 
-Copy only `build` and `img`: the `index.php` in `public_html` is different from the one in the repository.
+Anyone who can push to `main` can change the live site and run code on the server. Turn on two-factor login on GitHub, and give push access only to people you trust.
+
+The built-in GitHub deployment in hPanel is not used. It copies the whole repository into `public_html`, which would publish the source code and overwrite `index.php`.
 
 ## Updating from a zip
 

@@ -22,8 +22,13 @@
 - Points are deleted after 48 hours by default.
 - The driver starts sharing with a button and sees a clear banner while it is on.
 
+## Secret scan, 31 December 2026
+
+Every commit was searched for passwords, API keys, tokens and private keys. None were found. On the live site, `.env`, `.git` and logs could not be opened. Run your own scan with `gitleaks detect`.
+
 ## Know these limits
 
+- A push to `main` runs on the server. Protect the GitHub account with two-factor login.
 - Anyone with a tracking link can see that order's address and PIN. The emails and pages say to keep it private.
 - Customers can move the map pin, which decides the zone and fee. Compare address and pin if something looks odd.
 - Administrators have full access. There is no two-factor login. Use a long unique password.

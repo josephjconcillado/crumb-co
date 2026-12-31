@@ -28,7 +28,7 @@ Catalogue, search and filters; product pages; custom box builder; cart (guest an
 ## Check before you sell
 
 1. Recipes, ingredients, allergens and prices are examples in `database/seeders/MenuSeeder.php`. Replace every one with your own. Allergen errors can hurt people.
-2. The product pictures are computer renders. Replace them with photographs of your cookies.
+2. The product pictures are photographs of similar cookies by other bakers, not yours. Replace them in Admin, Products. When none are left, remove the photo credits page and its footer link.
 3. The policy pages and the claims on the homepage and Our Story are drafts. Make them true for your bakery, and have the policies reviewed.
 4. The bakery location, zones, fees and hours are examples around downtown Toronto.
 5. Tax is one rate on the whole order. In Canada, packs of six or more baked goods can be taxed differently from smaller ones. Ask your accountant.

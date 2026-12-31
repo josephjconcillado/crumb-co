@@ -20,7 +20,7 @@ Always put dark chocolate text on caramel, strawberry and pistachio. White text 
 
 **Logo:** a cookie with a bite missing, next to "Crumb & Co." Keep clear space of one chocolate chip on each side. File: `public/favicon.svg`.
 
-**Photography:** directly overhead, soft light from the upper left, one cookie, plain background removed. Export 900 px WebP with transparency. Provide a second picture with a bite taken out for the hover. Until then, `python3 tools/render_cookies.py` creates the pictures.
+**Photography:** directly overhead, soft light from the upper left, one cookie, plain background removed. Export 900 px WebP with transparency. Provide a second picture with a bite taken out for the hover. Until then, the shop uses openly licensed photographs of similar cookies: see [PHOTO_CREDITS](PHOTO_CREDITS.md). `tools/cut_out_photos.py` shows how they were cut out.
 
 **Icons:** Lucide, 2 px stroke.
 

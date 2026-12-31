@@ -32,7 +32,7 @@ php artisan test
 bash scripts/package.sh       # creates release/crumb-release.zip
 ```
 
-Then follow [docs/HOSTINGER_DEPLOYMENT.md](docs/HOSTINGER_DEPLOYMENT.md). There are no GitHub Actions and nothing deploys by itself.
+Then follow [docs/HOSTINGER_DEPLOYMENT.md](docs/HOSTINGER_DEPLOYMENT.md). There are no GitHub Actions. On the live server, a cron job picks up every push to `main`: see Automatic updates in that guide.
 
 ## Documentation
 
