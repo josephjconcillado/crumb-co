@@ -8,7 +8,7 @@ export const time = (s: string) => new Date(s).toLocaleTimeString('en-CA', { hou
 export const day = (s: string, long = false) => new Date(s.length === 10 ? s + 'T12:00' : s).toLocaleDateString('en-CA', { weekday: long ? 'long' : 'short', month: 'short', day: 'numeric' });
 export const km = (m: number) => (m < 950 ? `${Math.max(50, Math.round(m / 50) * 50)} m` : `${(m / 1000).toFixed(1)} km`);
 export const cx = (...a: (string | false | null | undefined)[]) => a.filter(Boolean).join(' ');
-export const small = (u?: string | null) => (u?.startsWith('/img/cookies/') ? u.replace('.webp', '-sm.webp') : (u ?? ''));
+export const small = (u?: string | null) => (u?.startsWith('/img/photos/') ? u.replace('.webp', '-sm.webp') : (u ?? ''));
 
 /** Loads data once per path, with loading and error states. */
 export function useLoad<T>(path: string | null, headers?: Record<string, string>) {

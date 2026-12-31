@@ -29,7 +29,7 @@ export function CartPage() {
 export function Story() {
   useTitle('Our story');
   return (
-    <><section className="bg-pistachio"><div className="wrap grid items-center gap-8 py-14 lg:grid-cols-2 lg:py-20"><h1 className="t-hero">A little bite of something extraordinary</h1><img src="/img/cookies/pistachio-rose-bite.webp" alt="A pistachio rose cookie with a bite taken out" className="cookie mx-auto w-full max-w-[520px]" /></div></section>
+    <><section className="bg-pistachio"><div className="wrap grid items-center gap-8 py-14 lg:grid-cols-2 lg:py-20"><h1 className="t-hero">A little bite of something extraordinary</h1><img src="/img/photos/pistachio-rose-bite.webp" alt="A pistachio rose cookie with a bite taken out" className="cookie mx-auto w-full max-w-[520px]" /></div></section>
       <div className="wrap max-w-[46rem] py-16 text-xl leading-relaxed [&>p]:mb-6"><p>Most cookies are made to last. Ours are made for today. We mix in small batches, rest the dough until it tastes of something, and put trays in the oven when orders come in.</p><p>That is why we deliver ourselves. A cookie is at its best for a short while after baking, and we want you to be holding it then. You can follow your box from the oven to your street, and hand your driver a PIN when it lands.</p><p>We keep the menu short and change it when the seasons do. If something sells out, we would rather bake it again tomorrow than sell you yesterday’s.</p>
         <Link to="/shop" className="btn btn-dark text-base">See today’s cookies</Link></div></>
   );
@@ -41,6 +41,18 @@ const POLICY: Record<string, [string, [string, string][]]> = {
   privacy: ['Privacy', [['What we keep', 'Your name, contact details, addresses and orders, so we can deliver and support them. Card details go directly to Stripe and never reach our servers.'], ['Location', 'We use your address to find a delivery area and draw a route. Driver location is recorded only during an active delivery and deleted after a short period.'], ['Email', 'You receive messages about your orders. Newsletters are sent only if you sign up.'], ['Your choices', 'Ask us for a copy of your data, or to delete your account, at the email address below.']]],
   terms: ['Terms', [['Orders', 'An order is accepted when you receive a confirmation. If we cannot make it, we refund you in full.'], ['Prices', 'Prices are in the currency shown. Tax and delivery appear before you pay.'], ['Rewards', 'Points have no cash value and are returned if an order that used them is cancelled.'], ['Promo codes', 'Each code has its own conditions, such as a minimum spend, a limit or an end date.']]],
 };
+const CREDITS: [string, string, string, string, string][] = [
+  ['Brown Butter Classic', 'Chocolate chip cookies on cutting board.jpg', 'Mshuang2', 'CC0', 'publicdomain/zero/1.0'], ['Salted Maple Oat', 'Oatmeal cookies on a plate.jpg', 'Evan Prodromou', 'CC0', 'publicdomain/zero/1.0'],
+  ['Midnight Fudge', "Reverse Chocolate Chunk Cookie - GAIL's 2025-07-14.jpg", 'Andy Li', 'CC0', 'publicdomain/zero/1.0'], ['Triple Chip Riot', 'Cranberry & white chocolate cookie - Milfey Patisserie 2026-11-30.jpg', 'Andy Li', 'CC0', 'publicdomain/zero/1.0'],
+  ['Hazelnut Core', "Biscoff Stuffed Cookie - Max'd Out Cookies 2025-11-13.jpg", 'Andy Li', 'CC0', 'publicdomain/zero/1.0'], ['Strawberry Cheesecake', 'Strawberry Thumbprint Anzac Cookies (5837666279).jpg', 'Veganbaking.net', 'CC BY-SA 2.0', 'licenses/by-sa/2.0'],
+  ['Pistachio Rose', 'Pistachio cookie - Caccia and Tails 2025-08-28.jpg', 'Andy Li', 'CC0', 'publicdomain/zero/1.0'], ['Earl Grey Glaze', 'Lavender Shortbread Cookies (6203043766).jpg', 'Turku Gingerbread', 'CC BY 2.0', 'licenses/by/2.0'],
+  ['Burnt Caramel Pecan', 'Lemon pecan sandies.jpg', 'torbakhopper', 'CC BY 2.0', 'licenses/by/2.0'], ['Lemon Crackle', 'Butter Cake Crinkles Cookies.jpg', 'HeatherMarieKosur', 'CC BY-SA 4.0', 'licenses/by-sa/4.0'],
+  ['Winter Ginger Crackle', 'Spiced Orange Crinkles Cookies.jpg', 'HeatherMarieKosur', 'CC BY-SA 4.0', 'licenses/by-sa/4.0'], ['Red Velvet Snowdrift', 'Red Velvet Cookies.jpg', 'Umasoyee', 'CC BY 4.0', 'licenses/by/4.0'],
+];
+export function PhotoCredits() {
+  useTitle('Photo credits');
+  return <div className="wrap max-w-[50rem] py-14"><h1 className="t-big">Photo credits</h1><p className="mt-4 text-lg">These photographs show similar cookies, not our own bakes, until our photos are ready. Each one was cut out from its background, with small changes to colour and shape. Some versions have a bite removed. Our edited versions carry the same licence as the original.</p><ul className="mt-8 divide-y divide-cream-deep border-y border-cream-deep">{CREDITS.map(([n, f, by, l, u]) => <li key={n} className="py-3"><b>{n}</b><p><a className="link" href={`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.replaceAll(' ', '_'))}`} rel="noreferrer" target="_blank">{f.replace(/\.jpg$/, '')}</a> by {by}, <a className="link" href={`https://creativecommons.org/${u}/`} rel="noreferrer" target="_blank">{l}</a></p></li>)}</ul></div>;
+}
 export function Policies() {
   const { page = '' } = useParams(); const p = POLICY[page]; useTitle(p?.[0] ?? 'Policies'); if (!p) return <Empty title="We do not have that page" />;
   return <div className="wrap max-w-[50rem] py-14"><h1 className="t-big">{p[0]}</h1>{p[1].map(([t, b]) => <section key={t} className="mt-9"><h2 className="text-2xl">{t}</h2><p className="mt-2 text-lg">{b}</p></section>)}</div>;

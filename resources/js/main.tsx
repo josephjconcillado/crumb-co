@@ -9,7 +9,7 @@ import Home from './pages/Home';
 import Shop from './pages/Shop';
 import ProductPage from './pages/Product';
 import Box from './pages/Box';
-import { CartPage, Policies, Story } from './pages/Simple';
+import { CartPage, PhotoCredits, Policies, Story } from './pages/Simple';
 import { Forgot, Login, Register, Reset } from './pages/Auth';
 const Checkout = lazy(() => import('./pages/Checkout'));
 const Track = lazy(() => import('./pages/Track'));
@@ -33,7 +33,7 @@ function App() {
         <Route path="/driver" element={<Guard role="driver"><Driver /></Guard>} />
         <Route element={<Layout />}>
           <Route index element={<Home />} /><Route path="shop" element={<Shop />} /><Route path="shop/:slug" element={<ProductPage />} /><Route path="box" element={<Box />} /><Route path="story" element={<Story />} />
-          <Route path="cart" element={<CartPage />} /><Route path="checkout" element={<Checkout />} /><Route path="track/:number?" element={<Track />} /><Route path="policies/:page" element={<Policies />} />
+          <Route path="cart" element={<CartPage />} /><Route path="checkout" element={<Checkout />} /><Route path="track/:number?" element={<Track />} /><Route path="photo-credits" element={<PhotoCredits />} /><Route path="policies/:page" element={<Policies />} />
           <Route path="login" element={<Login />} /><Route path="register" element={<Register />} /><Route path="forgot-password" element={<Forgot />} /><Route path="reset-password" element={<Reset />} />
           <Route path="account" element={<Guard role="customer"><Account /></Guard>} />
           <Route path="*" element={<Empty title="This page has been eaten"><p>The link may be old, or typed wrong.</p><Link to="/shop" className="btn btn-dark mt-5">Go to the shop</Link></Empty>} />

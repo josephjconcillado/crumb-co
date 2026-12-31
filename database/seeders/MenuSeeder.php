@@ -43,7 +43,7 @@ class MenuSeeder extends Seeder
     private function product($slug, $cat, $name, $tone, $tag, $desc, $ing, $all, $more, $imgs, $stock): Product
     {
         $p = Product::firstOrCreate(['slug' => $slug], ['category_id' => $cat, 'name' => $name, 'tone' => $tone, 'tagline' => $tag, 'description' => $desc, 'ingredients' => $ing, 'allergens' => $all, 'dietary' => []] + $more);
-        if ($p->wasRecentlyCreated) { foreach ($imgs as $i => $f) $p->images()->create(['path' => "/img/cookies/$f.webp", 'alt' => $name, 'sort' => $i]); Inventory::create(['product_id' => $p->id, 'quantity' => $stock, 'low_stock_at' => 12]); }
+        if ($p->wasRecentlyCreated) { foreach ($imgs as $i => $f) $p->images()->create(['path' => "/img/photos/$f.webp", 'alt' => $name, 'sort' => $i]); Inventory::create(['product_id' => $p->id, 'quantity' => $stock, 'low_stock_at' => 12]); }
         return $p;
     }
 

@@ -40,7 +40,7 @@ export const Stars = ({ value, count }: { value: number; count?: number }) => (
 );
 
 export const Skeleton = ({ className = '' }: { className?: string }) => <div className={cx('skeleton rounded-card', className)} aria-hidden />;
-export const Empty = ({ title, children, image = '/img/cookies/brown-butter-classic-bite-sm.webp' }: { title: string; children?: ReactNode; image?: string }) => (
+export const Empty = ({ title, children, image = '/img/photos/brown-butter-classic-bite-sm.webp' }: { title: string; children?: ReactNode; image?: string }) => (
   <div className="flex flex-col items-center gap-3 px-6 py-14 text-center"><img src={image} alt="" className="cookie h-32 w-32" /><h2 className="t-mid">{title}</h2><div className="max-w-md">{children}</div></div>
 );
 export const Failed = ({ message, retry }: { message: string; retry?: () => void }) => <Empty title="This did not load"><p>{message}</p>{retry && <button className="btn btn-dark mt-5" onClick={retry}>Try again</button>}</Empty>;

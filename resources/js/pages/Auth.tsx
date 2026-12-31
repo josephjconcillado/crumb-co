@@ -7,7 +7,7 @@ import { useTitle } from '@/lib/util';
 
 function Frame({ title, children, image = 'brown-butter-classic' }: { title: string; children: ReactNode; image?: string }) {
   useTitle(title);
-  return <div className="grid lg:min-h-[720px] lg:grid-cols-2"><div className="wrap flex max-w-[520px] flex-col justify-center py-12"><h1 className="t-big mb-7">{title}</h1>{children}</div><div className="hidden place-items-center overflow-hidden bg-caramel lg:grid"><img src={`/img/cookies/${image}.webp`} alt="" className="cookie w-[92%] max-w-[680px]" /></div></div>;
+  return <div className="grid lg:min-h-[720px] lg:grid-cols-2"><div className="wrap flex max-w-[520px] flex-col justify-center py-12"><h1 className="t-big mb-7">{title}</h1>{children}</div><div className="hidden place-items-center overflow-hidden bg-caramel lg:grid"><img src={`/img/photos/${image}.webp`} alt="" className="cookie w-[92%] max-w-[680px]" /></div></div>;
 }
 function useForm(send: (d: Record<string, any>) => Promise<void>) {
   const [err, setErr] = useState<ApiError | null>(null); const [busy, setBusy] = useState(false);
