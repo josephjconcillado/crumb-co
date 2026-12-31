@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin
+Disallow: /driver
+Disallow: /account
+Disallow: /track
+Disallow: /checkout
+Disallow: /api
