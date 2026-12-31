@@ -21,7 +21,7 @@ export function CartLines({ items }: { items: Line[] }) {
             <div className="flex justify-between gap-3"><h3 className="text-lg leading-tight">{l.slug ? <Link to={`/shop/${l.slug}`}>{l.name}</Link> : `${l.name} box`}</h3><span className="font-semibold tabular-nums">{money(l.total)}</span></div>
             <p className="text-[15px] text-cookie-deep">{l.variant}{l.contents.length > 0 && `: ${l.contents.map((c) => `${c.quantity} ${c.name}`).join(', ')}`}</p>
             {l.gift_note && <p className="mt-1 text-[15px]">Card: {l.gift_note}</p>}
-            <div className="mt-2 flex items-center gap-4"><Stepper label={l.name} value={l.quantity} min={1} onChange={(q) => change(l.id, q)} /><button className="link min-h-11 text-[15px]" onClick={() => change(l.id, 0)}>Remove</button></div>
+            <div className="mt-2 flex items-center gap-4 max-[350px]:gap-2"><Stepper label={l.name} value={l.quantity} min={1} onChange={(q) => change(l.id, q)} /><button className="link min-h-11 text-[15px]" onClick={() => change(l.id, 0)}>Remove</button></div>
           </div>
         </li>
       ))}
@@ -56,9 +56,9 @@ export function Layout() {
           <Link to="/" aria-label={`${settings.business_name} home`}>{settings.logo ? <img src={settings.logo} alt={settings.business_name} className="h-11" /> : <Logo />}</Link>
           <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">{NAV.slice(1).map(([to, l]) => <NavLink key={to} to={to} className={link}>{l}</NavLink>)}</nav>
           <div className="flex items-center">
-            <Link to={user ? acct : '/login'} className="grid h-12 w-11 place-items-center sm:w-12" aria-label={user ? 'Your account' : 'Log in'}><UserIcon size={23} /></Link>
-            <button onClick={() => setDrawer(true)} className="relative grid h-12 w-11 place-items-center sm:w-12" aria-label={`Cart, ${cart?.count ?? 0} items`}><ShoppingBag size={23} />{!!cart?.count && <span className="absolute right-0.5 top-1 grid h-5 min-w-5 place-items-center rounded-full bg-chocolate px-1 text-xs font-bold text-vanilla">{cart.count}</span>}</button>
-            <button className="grid h-12 w-11 place-items-center sm:w-12 lg:hidden" onClick={() => setMenu(true)} aria-label="Menu"><Menu /></button>
+            <Link to={user ? acct : '/login'} className="grid h-12 w-11 place-items-center max-[350px]:w-10 sm:w-12" aria-label={user ? 'Your account' : 'Log in'}><UserIcon size={23} /></Link>
+            <button onClick={() => setDrawer(true)} className="relative grid h-12 w-11 place-items-center max-[350px]:w-10 sm:w-12" aria-label={`Cart, ${cart?.count ?? 0} items`}><ShoppingBag size={23} />{!!cart?.count && <span className="absolute right-0.5 top-1 grid h-5 min-w-5 place-items-center rounded-full bg-chocolate px-1 text-xs font-bold text-vanilla">{cart.count}</span>}</button>
+            <button className="grid h-12 w-11 place-items-center max-[350px]:w-10 sm:w-12 lg:hidden" onClick={() => setMenu(true)} aria-label="Menu"><Menu /></button>
           </div>
         </div>
       </header>

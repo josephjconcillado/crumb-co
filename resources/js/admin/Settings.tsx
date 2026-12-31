@@ -11,7 +11,7 @@ function useSettings() {
   const { data, setData, error, reload } = useLoad<any>('/admin/settings'); const { toast, reloadBoot } = useStore();
   const save = (body: any) => api('/admin/settings', { method: 'PUT', body }).then((r) => { setData(r); toast('Saved'); reloadBoot(); }).catch((e) => toast(e.message, true)); return { data, setData, error, reload, save };
 }
-const Card = ({ title, onSave, children }: { title: string; onSave: (f: FormData) => void; children: ReactNode }) => <form className="panel grid min-w-0 content-start gap-4 p-4 sm:grid-cols-2 sm:p-6" onSubmit={(e: FormEvent<HTMLFormElement>) => { e.preventDefault(); onSave(new FormData(e.currentTarget)); }}><h2 className="text-2xl sm:col-span-2">{title}</h2>{children}<button className="btn btn-dark btn-sm w-fit sm:col-span-2">Save</button></form>;
+const Card = ({ title, onSave, children }: { title: string; onSave: (f: FormData) => void; children: ReactNode }) => <form className="panel grid min-w-0 grid-cols-1 content-start gap-4 p-4 sm:grid-cols-2 [&_input]:max-w-full sm:p-6" onSubmit={(e: FormEvent<HTMLFormElement>) => { e.preventDefault(); onSave(new FormData(e.currentTarget)); }}><h2 className="text-2xl sm:col-span-2">{title}</h2>{children}<button className="btn btn-dark btn-sm w-fit sm:col-span-2">Save</button></form>;
 
 export function DeliverySetup() {
   useTitle('Delivery setup'); const S = useSettings(); const z = useLoad<any>('/admin/lists/zones'); const s = useLoad<any>('/admin/lists/slots'); const [pin, setPin] = useState<{ lat: number; lng: number } | null>(null);

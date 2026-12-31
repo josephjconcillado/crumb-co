@@ -36,9 +36,13 @@ test('an order travels from the shop to the door', async ({ browser }) => {
   await expect(g.getByRole('heading', { name: 'Delivered. Enjoy.' })).toBeVisible({ timeout: 20_000 }); await expect(g.getByRole('region', { name: 'Delivery map' }).getByLabel('Your driver')).toHaveCount(0); expect(errors).toEqual([]);
 });
 
+// Scrolls the whole page while measuring: some pictures turn as you scroll, so the top of the page alone proves nothing.
+const widest = (p: Page) => p.evaluate(async () => { const d = document.documentElement; let max = 0; for (let y = 0; ; y += 300) { window.scrollTo({ top: y, behavior: 'instant' }); await new Promise((r) => setTimeout(r, 50)); max = Math.max(max, d.scrollWidth - d.clientWidth); if (y + innerHeight >= d.scrollHeight) return max; } });
+
 test('no page scrolls sideways on any screen size', async ({ browser }) => {
+  test.setTimeout(600_000);
   const { p: cust } = await login(browser, 'customer', phone); const { p: adm } = await login(browser, 'admin', phone); const bad: string[] = [];
-  const check = async (p: Page, paths: string[]) => { for (const w of [360, 390, 768, 1024, 1440]) { await p.setViewportSize({ width: w, height: 850 }); for (const u of paths) { await p.goto(u); await p.waitForLoadState('networkidle'); const o = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (o > 0) bad.push(`${u} at ${w}px by ${o}px`); } } };
+  const check = async (p: Page, paths: string[]) => { for (const w of [320, 360, 390, 430, 768, 1024, 1440]) { await p.setViewportSize({ width: w, height: 850 }); for (const u of paths) { await p.goto(u); await p.waitForLoadState('networkidle'); const o = await widest(p); if (o > 0) bad.push(`${u} at ${w}px by ${o}px`); } } };
   await check(cust, ['/', '/shop', '/shop/pistachio-rose', '/box', '/story', '/cart', '/track', '/policies/allergens', '/account', '/account?tab=rewards', '/account?tab=addresses']); await check(adm, ['/admin', '/admin/orders', '/admin/products', '/admin/promotions', '/admin/customers', '/admin/drivers', '/admin/delivery', '/admin/settings']); expect(bad).toEqual([]);
 });
 

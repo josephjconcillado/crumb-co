@@ -27,7 +27,7 @@ Set `SHOTS=./shots` to save pictures along the way.
 | `Feature/CheckoutTest` | Orders, Stripe messages, refunds, slots, gifts, points |
 | `Feature/DeliveryTest` | Dispatch, GPS rules, PIN, tracking privacy, GPS deletion |
 | `Feature/AccountAndAdminTest` | Accounts, permissions, admin work, reviews |
-| `e2e/order.spec.ts` | One order through three browsers; no sideways scrolling at 360 to 1440 px; box builder by keyboard |
+| `e2e/order.spec.ts` | One order through three browsers; no sideways scrolling at 320 to 1440 px, measured while scrolling each page; box builder by keyboard |
 
 Stripe's servers are replaced by `tests/Support/FakeStripe.php`. Signature checking stays real.
 

@@ -49,12 +49,12 @@ const PARTS = [['Edges first', 'Every tray is turned halfway so the rim goes cri
 function Anatomy() {
   const { scrollYProgress } = useScroll(); const still = useReducedMotion(); const rotate = useTransform(scrollYProgress, [0, 1], [0, still ? 0 : 90]);
   return (
-    <section className="wrap py-20 lg:py-28"><h2 className="t-big max-w-3xl">What makes one of ours</h2>
+    <section className="overflow-hidden"><div className="wrap py-20 lg:py-28"><h2 className="t-big max-w-3xl">What makes one of ours</h2>
       <div className="mt-10 grid items-center gap-8 lg:grid-cols-[1fr_1.25fr_1fr]">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-1 lg:gap-24">{PARTS.slice(0, 2).map(([t, d]) => <div key={t} className="border-t-2 border-chocolate pt-3"><h3 className="text-2xl">{t}</h3><p className="mt-2">{d}</p></div>)}</div>
         <motion.img style={{ rotate }} src="/img/photos/hazelnut-core.webp" alt="A hazelnut stuffed cookie seen from above" loading="lazy" className="cookie order-first mx-auto w-full max-w-[520px] lg:order-none" />
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-1 lg:gap-24">{PARTS.slice(2).map(([t, d]) => <div key={t} className="border-t-2 border-chocolate pt-3"><h3 className="text-2xl">{t}</h3><p className="mt-2">{d}</p></div>)}</div>
-      </div></section>
+      </div></div></section>
   );
 }
 
