@@ -1,0 +1,13 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class DriverLocation extends Model
+{
+    protected $guarded = [];
+    protected $casts = ['lat' => 'float', 'lng' => 'float', 'recorded_at' => 'datetime'];
+
+    public $timestamps = false;
+}
